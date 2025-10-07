@@ -1,0 +1,90 @@
+# Task1. 单文件代码结构
+
+# 一：
+
+**问题**：可以看到，这份代码被分成了四个部分，请尝试解释每个部分，回答什么是包（pakage），包的作用是什么，什么是main函数，并总结出一个单文件java程序的基本结构
+
+
+
+## 第一部分：包
+
+```java
+package com.example;
+```
+
+**包（Package）**：包是Java中用于组织类和接口的命名空间。它类似于文件系统中的文件夹，可以将相关的类放在一起。
+
+#### 包的作用：
+
+* **避免命名冲突**：不同的包中可以存在相同名称的类
+* **控制访问权限**：包内的类可以设置成只能被同一个包内其他的代码访问，增加了安全性
+* **方便管理**：把相关的类放一起，找起来更方便
+
+---
+
+## 第二部分：导入语句
+
+```java
+import com.example.tool.Print;
+```
+
+**导入（Import）**：导入语句用于引入其他包中的类或接口，以便在当前类中直接使用类名，而不需要写出完整包路径。也就是用别人写好的东西，不用重新发明
+
+---
+
+# 第三部分：主类定义
+
+```java
+public class HelloWorld {
+    public static void main(String[] args){
+        Test.test();
+    }
+}
+```
+
+* **main函数**：main函数是Java程序的入口点，从这里开始执行代码。当程序运行时，JVM会首先执行main方法。其签名必须为public static void main(String[] args)：
+* **public**： 意思是公开的，表示该方法可以被JVM访问，可以被任意代码使用
+* **static**：意思是静态的，表示该方法属于类本身，而不是类的具体对象
+* **void**：意思是空的，表示执行完不会有任何结果
+* **String[] args**：一个参数，用于接受从命令行传入的值
+
+---
+
+#### 部分：其他类定义
+
+```java
+class Test{
+    public static void test(){
+        Print.print("Hello World");
+    }
+}
+```
+
+· 这里定义了另一个类Test，它包含一个方法test()，该方法调用print类里的print来输出"Hello World"。这展示了Java允许在一个文件中定义多个类，但只能有一个public类，且public类名必须与文件名一致。
+
+---
+
+## 单文件Java程序的基本结构总结
+
+
+
+**一个典型的单文件Java程序包含以下部分：**
+
+* 包声明：必须是文件的第一行有效代码,告诉程序这个文件属于哪个文件夹
+* 导入语句：用于导入所需的类，告诉程序需要使用的其他工具
+* 类定义：至少有一个类，其中必须有一个类包含main方法作为程序入口。如果有public类，其名称必须与文件名相同
+* 其他类定义：可以在同一个文件中添加更多的类
+
+---
+
+# 二：
+
+
+
+**问题**：在运行程序时，可以给程序传入参数，由main函数的args参数接收，请你更改main函数，使用命令行或者IDEA运行这个程序传入“111 222 333”这三个参数，并在main函数中打印出来。
+
+<img src="C:\Users\DLNE1\AppData\Roaming\Typora\typora-user-images\image-20250918161852070.png" alt="image-20250918161852070" style="zoom: 67%;" />1
+
+![image-20250918164932703](C:\Users\DLNE1\AppData\Roaming\Typora\typora-user-images\image-20250918164932703.png)
+
+![image-20250918165002588](C:\Users\DLNE1\AppData\Roaming\Typora\typora-user-images\image-20250918165002588.png)
